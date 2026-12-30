@@ -26,8 +26,8 @@ When a translated logo cue accompanies an existing Roman wordmark, fit its rende
 - Telop stack on every dialogue line: white fill, speaker-coloured edge, deep outer rim, soft
   shadow. Speaker colours = the colours of the nameplates in the art, and a third colour for unison.
 - Font: Rounded M+ 1c Bold (supply a licensed copy in the episode's `fonts/`), chosen for the art's rounded nameplates and
-  because it has every sign the text needs (’, …, a Cyrillic letter in the show's name). A font without that
-  letter showed an oversized fallback glyph.
+  because it has every sign the text needs, such as ’ and …. A font without one of them
+  shows an oversized fallback glyph.
 - Japanese karaoke (`\kf`) from real word timings: white until sung, pale speaker tint after.
 - No fades on dialogue, backchannels or pills; lines cut in and out. Section titles, corner cards
   and signs may fade.

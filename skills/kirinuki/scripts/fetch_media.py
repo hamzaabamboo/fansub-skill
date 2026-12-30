@@ -25,7 +25,7 @@ def fetch(episode, scratch):
     else:
         name = name_of(episode)
         if not downloaded(scratch, name):
-            subprocess.run(["yt-dlp", "-q", "--no-progress", "--no-playlist", "--socket-timeout", "30", "--retries", "2",
+            subprocess.run(["yt-dlp", "--ignore-config", "-q", "--no-progress", "--no-playlist", "--socket-timeout", "30", "--retries", "2",
                             "--fragment-retries", "2", "-f", FORMAT, "--merge-output-format", "mp4",
                             "-o", str(Path(scratch) / f"{name}.%(ext)s"), episode["url"]],
                            env={**os.environ, "DO_NOT_TRACK": "1"}, check=True)
