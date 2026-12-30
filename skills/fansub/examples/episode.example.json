@@ -1,0 +1,25 @@
+{
+  "output_stem": "example_episode",
+  "title": "Example Episode",
+  "source_url": "https://example.invalid/watch?v=PLACEHOLDER",
+  "end_of_video": 600.0,
+  "speakers": {
+    "Alice": {"code": "A", "anchor": [[12.0, 18.5]], "label": "Alice", "sung": "&H00F0C8FF&", "fill": "&H00FFFFFF&", "edge": "&H00C864FF&", "deep": "&H00502060&"},
+    "Bob": {"code": "C", "anchor": [[30.0, 36.0]], "label": "Bob", "sung": "&H00F0E0A0&", "fill": "&H00FFFFFF&", "edge": "&H00C8A000&", "deep": "&H00503800&"}
+  },
+  "both": {"code": "B", "label": "Both", "sung": "&H00F0C8F0&", "fill": "&H00FFFFFF&", "edge": "&H00C864C8&", "deep": "&H00502050&"},
+  "layout": {
+    "en_pos": [960, 1012],
+    "jp_pos": [960, 1058],
+    "overlap_pos": [2, 960, 900]
+  },
+  "styles": [
+    "Style: EN,Your Font Name,50,&H00FFFFFF&,&H000000FF&,&H00000000&,&H80000000&,-1,0,0,0,100,100,0,0,1,4,1,2,10,10,10,1",
+    "Style: JP,Your Font Name,30,&H00FFFFFF&,&H000000FF&,&H00000000&,&H80000000&,-1,0,0,0,100,100,0,0,1,3,1,2,10,10,10,1",
+    "Style: Overlap,Your Font Name,34,&H00FFFFFF&,&H000000FF&,&H00000000&,&H80000000&,-1,0,0,0,100,100,0,0,1,3,1,2,10,10,10,1"
+  ],
+  "segments": [],
+  "signs": [],
+  "asr_glossary": [],
+  "match_aliases": []
+}

@@ -1,0 +1,252 @@
+{
+  "look": "Configuration example only: replace geometry, colours, asset paths and identity mappings from the selected source.",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "font": "fonts/YourFont.ttf",
+  "bubble": {
+    "size": [
+      240,
+      250
+    ],
+    "circle": [
+      120,
+      108,
+      100
+    ],
+    "ring": 12,
+    "tag_y": 218,
+    "tag_size": 25,
+    "face_zoom": 1.7,
+    "idle": {
+      "scale": 0.8,
+      "saturation": 0.35,
+      "brightness": 0.6
+    },
+    "zones": {
+      "default": {
+        "x": 953,
+        "pitch": 232,
+        "y": 722,
+        "bottom": 604,
+        "columns": [
+          790,
+          955
+        ]
+      },
+      "end": {
+        "x": 1150,
+        "pitch": 182,
+        "y": 890,
+        "bottom": 784,
+        "columns": [
+          790,
+          1290
+        ]
+      }
+    },
+    "text_margin_right": 10,
+    "dialogue_jp_size": 28,
+    "dialogue_en_size": 56,
+    "text_scales": [
+      1,
+      0.8,
+      0.66
+    ],
+    "text_pad": 14,
+    "reserved": [
+      [
+        1570,
+        75,
+        275,
+        125
+      ],
+      [
+        1590,
+        10,
+        320,
+        105
+      ],
+      [
+        860,
+        96,
+        334,
+        32
+      ],
+      [
+        650,
+        680,
+        625,
+        50
+      ]
+    ]
+  },
+  "heads": {
+    "Alice": {
+      "name": "Alice",
+      "colour": "#e7609e"
+    },
+    "Bob": {
+      "name": "Bob",
+      "colour": "#c8c2c6"
+    },
+    "Carol": {
+      "name": "Carol",
+      "colour": "#9d8de2"
+    },
+    "Guest": {
+      "name": "Guest",
+      "colour": "#ff9900"
+    }
+  },
+  "corner": {
+    "x": 24,
+    "y": 20,
+    "pad": 16,
+    "h": 96,
+    "line1_y": 46,
+    "line2_y": 89,
+    "max_width": 820
+  },
+  "telop": {
+    "header": {
+      "an": 1,
+      "pos": [
+        108,
+        838
+      ],
+      "style": "TelopKind",
+      "max_width": 800
+    },
+    "title": {
+      "an": 1,
+      "pos": [
+        108,
+        1019
+      ],
+      "style": "TelopBelow",
+      "max_width": 1520
+    },
+    "talk": {
+      "an": 1,
+      "pos": [
+        118,
+        858
+      ],
+      "style": "TelopTalk",
+      "max_width": 800
+    },
+    "guest": {
+      "an": 8,
+      "pos": [
+        578,
+        726
+      ],
+      "style": "Cast",
+      "max_width": 320
+    },
+    "copyright": {
+      "an": 7,
+      "pos": [
+        43,
+        1043
+      ],
+      "style": "Credit",
+      "max_width": 520
+    },
+    "subscribe": {
+      "an": 5,
+      "pos": [
+        962,
+        705
+      ],
+      "style": "Outro",
+      "max_width": 700
+    },
+    "outro_copyright": {
+      "an": 1,
+      "pos": [
+        65,
+        1039
+      ],
+      "style": "Credit",
+      "max_width": 560
+    },
+    "episode": {
+      "an": 2,
+      "pos": [
+        1026,
+        128
+      ],
+      "style": "TelopKind",
+      "max_width": 320
+    },
+    "kind": {
+      "an": 1,
+      "pos": [
+        264,
+        919
+      ],
+      "style": "TelopKind",
+      "max_width": 600
+    }
+  },
+  "styles": [
+    "Style: EN,Your Font Name,50,&H00FFFFFF,&H00FFFFFF,&H00180E14,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,970,28,0,1",
+    "Style: EN_Rim,Your Font Name,50,&H00FFFFFF,&H00FFFFFF,&H00703CD0,&H50000000,-1,0,0,0,100,100,0,0,1,10,4,2,970,28,0,1",
+    "Style: Song_Rim,Your Font Name,50,&H00FFFFFF,&H00A8A8A8,&H00703CD0,&H50000000,-1,-1,0,0,100,100,0,0,1,10,4,2,970,28,0,1",
+    "Style: Song,Your Font Name,50,&H00FFFFFF,&H00A8A8A8,&H00180E14,&H00000000,-1,-1,0,0,100,100,0,0,1,3,0,2,970,28,0,1",
+    "Style: Telop,Your Font Name,48,&H0069ABF6,&H0069ABF6,&H00161D35,&H80000000,-1,0,0,0,100,100,0,0,1,4,1,1,0,0,0,1",
+    "Style: TelopBelow,Your Font Name,36,&H0069ABF6,&H0069ABF6,&H00161D35,&H80000000,-1,0,0,0,100,100,0,0,1,4,1,1,0,0,0,1",
+    "Style: TelopTalk,Your Font Name,60,&H0069ABF6,&H0069ABF6,&H00161D35,&H80000000,-1,0,0,0,100,100,0,0,1,6,1,1,0,0,0,1",
+    "Style: TelopKind,Your Font Name,28,&H00FFFFFF,&H00FFFFFF,&H00161D35,&H80000000,-1,0,0,0,100,100,0,0,1,4,1,1,0,0,0,1",
+    "Style: Cast,Your Font Name,20,&H00FFFFFF,&H00FFFFFF,&H00180E14,&H80000000,-1,0,0,0,100,100,0,0,1,3,1,7,0,0,0,1",
+    "Style: Credit,Your Font Name,18,&H00131315,&H00131315,&H00FFFFFF,&H00000000,-1,0,0,0,100,100,0,0,1,2,0,1,0,0,0,1",
+    "Style: Outro,Your Font Name,44,&H00FFFFFF,&H00FFFFFF,&H008A58F0,&H00000000,-1,0,0,0,100,100,0,0,1,5,0,5,0,0,0,1",
+    "Style: Corner,Your Font Name,29,&H00FFFFFF,&H00FFFFFF,&H00161D35,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,4,0,0,0,1",
+    "Style: CornerSub,Your Font Name,36,&H0069ABF6,&H0069ABF6,&H00161D35,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,4,0,0,0,1",
+    "Style: Shape,Your Font Name,20,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1"
+  ],
+  "order": {
+    "example": [
+      "Alice",
+      "Bob",
+      "Carol",
+      "Guest"
+    ]
+  },
+  "photos": {
+    "example": {
+      "Alice": [
+        100,
+        100,
+        180
+      ],
+      "Bob": [
+        300,
+        100,
+        180
+      ],
+      "Carol": [
+        500,
+        100,
+        180
+      ],
+      "Guest": [
+        700,
+        100,
+        180
+      ]
+    }
+  },
+  "member_colours": {
+    "Alice": "#e7609e",
+    "Bob": "#c8c2c6",
+    "Carol": "#9d8de2",
+    "Guest": "#ff9900"
+  },
+  "group_colour": "#d7b728",
+  "guest_name": "Guest",
+  "portrait_image": "assets/portraits.png"
+}

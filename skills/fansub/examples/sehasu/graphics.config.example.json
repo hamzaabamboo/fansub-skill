@@ -1,0 +1,25 @@
+{
+  "video": "build/src/source_1080.mp4",
+  "size": [1920, 1080],
+  "fonts": {"round": "Your Rounded Font", "serif": "Your Serif Font"},
+  "kinds": {
+    "talk": {"skill_kind": "talk", "form": "caption", "family": "round", "stack": "talk", "speech": true, "hinted": true,
+             "normalise_fill": true, "caption": {"min_size": 50, "room_min": 1000, "gap": 14}},
+    "panel": {"skill_kind": "narration", "form": "boxed", "family": "serif", "ink": "&H00693700&", "cap": 76, "height": 1.12, "rigid": true,
+              "entry_rule": "sliding"}
+  },
+  "stacks": {},
+  "covers": {"fixed": {"G002": [200, 200, 600, 100]}},
+  "panel_titles": {},
+  "chains": {},
+  "fades": {},
+  "lines": {},
+  "accents": {},
+  "splits": {},
+  "anchors": {},
+  "stack_above": {},
+  "skip_layers": {},
+  "drops": {},
+  "fade_floor": 0.3,
+  "coverage_notes": {"logos_kept": [], "printed_objects_not_translated": []}
+}

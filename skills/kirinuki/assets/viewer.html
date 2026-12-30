@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digests</title>
+<style>
+:root {
+  --bg: #111214; --panel: #1a1b1f; --line: #2a2c31; --text: #e8e8ea; --dim: #9a9ca3; --accent: #ff3d8b;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+header { display: flex; gap: 12px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+header h1 { font-size: 15px; margin: 0 8px 0 0; font-weight: 700; }
+.digests { display: flex; gap: 6px; flex-wrap: wrap; }
+.digests button { background: var(--panel); color: var(--dim); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font-size: 13px; cursor: pointer; }
+.digests button.on { color: #fff; border-color: var(--accent); background: #2a1520; }
+#q { margin-left: auto; background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 6px; padding: 6px 10px; width: 240px; font-size: 13px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 420px; min-height: 0; }
+.stage { padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+video { width: 100%; max-height: calc(100vh - 170px); background: #000; border-radius: 8px; }
+.now { font-size: 14px; color: var(--dim); min-height: 1.4em; }
+.now b { color: var(--text); }
+aside { border-left: 1px solid var(--line); overflow-y: auto; min-height: 0; }
+.ep { border-bottom: 1px solid var(--line); }
+.ep-head { padding: 12px 16px 8px; cursor: pointer; border-left: 4px solid var(--c); }
+.ep-head .t { font-weight: 700; font-size: 14px; }
+.ep-head .h { color: var(--dim); font-size: 12px; margin-top: 2px; }
+.ep-head .g { color: var(--dim); font-size: 12px; margin-top: 4px; white-space: pre-line; }
+.clip { padding: 8px 16px 8px 24px; cursor: pointer; display: grid; grid-template-columns: 52px 1fr; gap: 8px; }
+.clip:hover, .ep-head:hover { background: var(--panel); }
+.clip.on { background: #24161d; }
+.clip .ts { color: var(--dim); font-size: 12px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+.clip .tag { font-size: 13px; line-height: 1.45; }
+.clip .note { display: none; color: var(--dim); font-size: 12px; white-space: pre-line; margin-top: 4px; line-height: 1.5; }
+.clip.on .note { display: block; }
+.clip .source { color: #8b8e97; font-size: 11px; margin-top: 2px; }
+.hidden { display: none; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } aside { border-left: 0; border-top: 1px solid var(--line); } video { max-height: 50vh; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Digests</h1>
+  <div class="digests" id="digests"></div>
+  <input id="q" type="search" placeholder="Search titles, segments, names" aria-label="Search">
+</header>
+<main>
+  <section class="stage">
+    <video id="v" controls preload="metadata"></video>
+    <div class="now" id="now"></div>
+  </section>
+  <aside id="list"></aside>
+</main>
+<script>
+const DATA = __DATA__;
+const $ = (id) => document.getElementById(id);
+const fmt = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); };
+let cur = null, rows = [];
+
+function pick(id) {
+  cur = DATA.find((d) => d.id === id) || DATA[DATA.length - 1];
+  document.querySelectorAll(".digests button").forEach((b) => b.classList.toggle("on", b.dataset.id === cur.id));
+  $("v").src = cur.video;
+  render();
+  try { localStorage.setItem("digest", cur.id); } catch (e) {}
+}
+
+function render() {
+  const q = $("q").value.trim().toLowerCase();
+  const list = $("list");
+  list.innerHTML = "";
+  rows = [];
+  for (const ep of cur.episodes) {
+    const hay = (ep.title + ep.hosts + ep.gist).toLowerCase();
+    const clips = ep.clips.filter((c) => !q || hay.includes(q) || (c.tag + c.note).toLowerCase().includes(q));
+    if (q && !clips.length) continue;
+    const box = document.createElement("div");
+    box.className = "ep";
+    box.style.setProperty("--c", ep.color);
+    const head = document.createElement("div");
+    head.className = "ep-head";
+    head.innerHTML = `<div class="t"></div><div class="h"></div><div class="g"></div>`;
+    head.querySelector(".t").textContent = ep.title;
+    head.querySelector(".h").textContent = ep.hosts;
+    head.querySelector(".g").textContent = ep.gist;
+    head.onclick = () => seek(ep.t);
+    box.appendChild(head);
+    for (const c of clips) {
+      const r = document.createElement("div");
+      r.className = "clip";
+      r.innerHTML = `<div class="ts"></div><div><div class="tag"></div><div class="source"></div><div class="note"></div></div>`;
+      r.querySelector(".ts").textContent = fmt(c.t);
+      r.querySelector(".tag").textContent = c.tag;
+      r.querySelector(".source").textContent = "source " + fmt(c.source) + " · " + c.len + " s";
+      r.querySelector(".note").textContent = c.note;
+      r.onclick = () => seek(c.t);
+      box.appendChild(r);
+      rows.push({ el: r, c, ep });
+    }
+    list.appendChild(box);
+  }
+}
+
+function seek(t) { const v = $("v"); v.currentTime = t + 0.05; v.play(); }
+
+$("v").addEventListener("timeupdate", () => {
+  const t = $("v").currentTime;
+  let hit = null;
+  for (const r of rows) if (r.c.t <= t && t < r.c.t + r.c.len + 0.5) hit = r;
+  rows.forEach((r) => r.el.classList.toggle("on", r === hit));
+  if (hit) {
+    $("now").innerHTML = "";
+    const b = document.createElement("b"); b.textContent = hit.c.tag;
+    $("now").append(hit.ep.title + ": ", b);
+    if (!hit.el.dataset.seen) { hit.el.scrollIntoView({ block: "nearest" }); hit.el.dataset.seen = 1; }
+  }
+});
+$("q").addEventListener("input", render);
+
+for (const d of DATA) {
+  const b = document.createElement("button");
+  b.textContent = d.id + " · " + fmt(d.duration);
+  b.dataset.id = d.id;
+  b.onclick = () => pick(d.id);
+  $("digests").appendChild(b);
+}
+let saved = null;
+try { saved = localStorage.getItem("digest"); } catch (e) {}
+pick(saved || DATA[DATA.length - 1].id);
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+{
+  "talk": {"roi": [0, 896, 1920, 152], "ink": [[200, 60, 140]], "motion": "scale", "edge": "light"},
+  "panel": {"ink": [[40, 55, 105]], "motion": "slide", "edge": null}
+}

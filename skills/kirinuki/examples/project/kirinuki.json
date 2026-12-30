@@ -1,0 +1,12 @@
+{
+  "episodes": [
+    {
+      "slug": "test-card", "series": "テストカード放送", "key": "ep_01", "date": "2030-01-07", "title": "第1回",
+      "media": "media/ep_01.mp4", "transcripts": ["transcripts/ep_01.srt"]
+    },
+    {
+      "slug": "test-card", "series": "テストカード放送", "key": "ep_02", "date": "2030-01-14", "title": "第2回",
+      "media": "media/ep_02.m4a", "background": "media/ep_02.png", "transcripts": ["transcripts/ep_02.json"]
+    }
+  ]
+}

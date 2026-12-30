@@ -1,0 +1,3 @@
+id	kind	first	last	box	ink	edge	speaker	jp	en
+G001	talk	1.0	4.0				Alice	サンプル	Sample caption
+G002	panel	1.0	4.0	200,200,600,100				パネル	Sample panel

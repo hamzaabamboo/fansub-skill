@@ -1,0 +1,16 @@
+# Optional: per-step model dependencies. Each script's docstring carries the exact `uv run --with ...` line;
+# these are the union, for building one environment instead.
+faster-whisper
+av>=15,<17
+sherpa-onnx
+onnxruntime
+scikit-learn
+scipy
+speechbrain
+torch
+torchaudio
+rapidocr
+opencv-python-headless
+pyopenjtalk-plus==0.4.1.post10
+pyobjc-framework-Vision; sys_platform == "darwin"
+pyobjc-framework-Quartz; sys_platform == "darwin"

@@ -1,0 +1,26 @@
+{
+  "output_stem": "example_sehasu",
+  "title": "Example Variety Episode",
+  "source_url": "https://example.invalid/watch?v=PLACEHOLDER",
+  "video": "build/src/source_1080.mp4",
+  "size": [1920, 1080],
+  "review_part_seconds": 300,
+  "encoder": "libx264",
+  "encoder_options": "crf=18,preset=veryfast,threads=2",
+  "speakers": {
+    "Alice": {"code": "A", "anchor": [[12.0, 18.5]], "confirmed": "own name plate on screen at 12 s", "fill": "&H00FFFFFF&", "edge": "&H00C864FF&", "deep": "&H00502060&"},
+    "Bob": {"code": "C", "anchor": [[30.0, 36.0]], "confirmed": "own name plate on screen at 30 s", "fill": "&H00FFFFFF&", "edge": "&H00C8A000&", "deep": "&H00503800&"}
+  },
+  "both": {"code": "B", "fill": "&H00FFFFFF&", "edge": "&H00C864C8&", "deep": "&H00502050&"},
+  "layout": {
+    "font": "Your Rounded Font", "size": 56, "spacing": 0, "outline": 3, "rim": 6, "shadow": 1, "align": 8,
+    "x": 960, "margin_v": 24, "overlap_y": 120, "max_width": 1500,
+    "zones": [{"from": 100.0, "to": 140.0, "y": 150, "overlap_y": 250}],
+    "width_overrides": {},
+    "yield_to": {}
+  },
+  "graphics": {"ass": "build/graphics/graphics.ass", "inventory": "build/graphics/graphics_inventory.tsv"},
+  "variants": {"dir": "build/variants", "picks": "build/speakers/ensemble.tsv", "neutral_fill": "&H00C0C0C0&", "label": "v1", "known_issues": "KNOWN_ISSUES.md"},
+  "asr_glossary": [],
+  "match_aliases": []
+}
