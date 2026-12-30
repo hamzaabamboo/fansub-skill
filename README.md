@@ -9,16 +9,13 @@ Two skills for AI coding agents such as Claude Code or Codex, for people who sub
 
 The scripts also run without an agent. The agent's part is what a person would do otherwise: read, translate, choose, look.
 
-Subtitle, clip and publish only what you made yourself or have the rights holder's permission for. Nothing here logs in
-anywhere, and nothing gets around a paywall or copy protection.
-
 ## What you need
 
 - [uv](https://docs.astral.sh/uv/), which gets Python 3.12 or newer and the packages by itself
 - `ffmpeg` and `ffprobe`. fansub also needs `mpv` built with libass
 - a `.ttf` or `.otf` font with Japanese and Latin letters, for example
   [M PLUS Rounded 1c](https://fonts.google.com/specimen/M+PLUS+Rounded+1c) or [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP)
-- `yt-dlp`, only to fetch a public page
+- `yt-dlp`, to fetch a video from its address
 
 Made on macOS. Most of it is plain Python and ffmpeg. [What depends on the Mac](#limits) is listed below.
 
@@ -63,7 +60,7 @@ $R run_digest.py ~/digests/2030-01/digest_spec.json ~/digests/2030-01/episodes.j
 $R make_viewer.py ~/digests                             # -> ~/digests/index.html
 ```
 
-For your own recordings, list them in a `kirinuki.json` like the one in that folder and follow
+For other recordings, list them in a `kirinuki.json` like the one in that folder and follow
 [`skills/kirinuki/SKILL.md`](skills/kirinuki/SKILL.md).
 
 ## Find your way
@@ -96,7 +93,7 @@ current one), `FANSUB_ASR_MODEL_DIR` the model for `resolve_decode.py`, `KIRINUK
 
 Nobody else's code, fonts, models, lyrics or footage is in this repository. The scripts load these at run time under
 their own licences: faster-whisper and Whisper models, sherpa-onnx, SpeechBrain, pyannote segmentation, CAM++ and ERes2NetV2, ReDimNet (its
-code is fetched through torch.hub), ReazonSpeech, RapidOCR, InsightFace's SCRFD detector, fugashi with UniDic, and OpenJTalk. Check a model's terms before commercial use.
+code is fetched through torch.hub), ReazonSpeech, RapidOCR, InsightFace's SCRFD detector, fugashi with UniDic, and OpenJTalk.
 
 Good companions by other people, both MIT: [ja-en-translate](https://github.com/A1wace-dev/ja-en-translate) for careful
 Japanese-English translation, and [antislop](https://github.com/miqdadbadjuber/anti-slop) for English that does not sound generated.

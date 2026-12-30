@@ -3,7 +3,7 @@
 Scripts under `scripts/karaoke/` turn supplied lyric text plus the episode audio into song cues
 (`kind: "song"`, `source_kf`) that `maps_to_cues.py` merges (`episode.json` `cue_map.songs`). Singer names, colours,
 segment ids and file locations are explicit inputs. No aligner weights, third-party aligner code, lyrics or audio are
-included. Lyrics belong to their authors: use them with permission, and do not publish them with your project. Read the method caveats in
+included. Read the method caveats in
 `production-methods.md` ("Karaoke timing and singer data") first.
 
 ## Pipeline

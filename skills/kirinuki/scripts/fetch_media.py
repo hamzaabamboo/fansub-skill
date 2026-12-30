@@ -1,8 +1,7 @@
 """Locate or download the media of each episode in a manifest (episodes.py) -> <scratch_dir>/sources.json.
 
-An episode with `media` uses that file where it lies. An episode with `url` is downloaded with yt-dlp, at most 720p,
-as an anonymous visitor: no cookies, no login, no paid or members-only sources.
-Only clip recordings you made yourself or have the rights holder's permission to use.
+An episode with `media` uses that file where it lies. An episode with `url` is downloaded with yt-dlp, at most 720p.
+Your own yt-dlp settings apply.
 """
 import os
 import subprocess
@@ -25,7 +24,7 @@ def fetch(episode, scratch):
     else:
         name = name_of(episode)
         if not downloaded(scratch, name):
-            subprocess.run(["yt-dlp", "--ignore-config", "-q", "--no-progress", "--no-playlist", "--socket-timeout", "30", "--retries", "2",
+            subprocess.run(["yt-dlp", "-q", "--no-progress", "--no-playlist", "--socket-timeout", "30", "--retries", "2",
                             "--fragment-retries", "2", "-f", FORMAT, "--merge-output-format", "mp4",
                             "-o", str(Path(scratch) / f"{name}.%(ext)s"), episode["url"]],
                            env={**os.environ, "DO_NOT_TRACK": "1"}, check=True)

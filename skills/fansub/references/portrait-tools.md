@@ -53,7 +53,7 @@ left to right), `heads[<ID>].colour` (`#rrggbb`), `bubble.{size,circle,ring,face
 
 Python: numpy, pillow (all); onnxruntime (`face_centres.py` only); `fansub_lib` and `lifecycle` from `scripts/`
 (the scripts add that directory to `sys.path`). Binaries: ffmpeg/ffprobe; mpv for `overlap_proof.py` (non-`--final`).
-Model: SCRFD `det_10g.onnx` (InsightFace `buffalo_l` pack), supplied by the operator; check its licence terms before use.
+Model: SCRFD `det_10g.onnx` (InsightFace `buffalo_l` pack), supplied by the operator.
 Install line: `uv run --no-project --with numpy --with pillow --with onnxruntime python3 scripts/portrait_tools/<script>.py ...`.
 
 ## Behaviour to know

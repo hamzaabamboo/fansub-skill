@@ -2,7 +2,7 @@
 
 kirinuki.json: {"episodes": [{"slug", "series", "key", "date" (YYYY-MM-DD), "title", "media" or "url",
 "background"?, "transcripts": [...], "notes"?}]}. Paths are relative to the file and come out absolute.
-`media` is a video or audio file you already have, `url` a public page that yt-dlp can read without a login.
+`media` is a video or audio file you already have, `url` an address that yt-dlp can read.
 Exits 1 when a listed file is missing, an episode has neither media nor url, or slug and key repeat.
 """
 import datetime as dt

@@ -1,8 +1,7 @@
 # Concerts, song videos and subtitles in a web player
 
 For a concert or song video, burned in or drawn by a web player over an embedded video. The numbers come from one
-concert of about three hours with some thirty songs. Lyrics belong to their authors: use and publish them only with
-permission, and keep them out of a public repository.
+concert of about three hours with some thirty songs.
 
 ## A layout that worked
 
@@ -75,5 +74,4 @@ permission, and keep them out of a public repository.
 - A static host may compress `.txt` and not `.ass`. A file named `<id>.<language>.ass.txt` then loads several times faster.
 - Test in a real browser with its disk cache off: jump to given times and save what the player drew. Use a fresh browser
   every few runs, and delete its profile at the end.
-- Many downloads in a row trigger a video site's robot check for the whole network. Fetch few files, and do not use account
-  cookies to get past it.
+- Many downloads in a row trigger a video site's robot check for the whole network. Fetch few files.

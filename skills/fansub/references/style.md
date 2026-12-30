@@ -25,7 +25,7 @@ When a translated logo cue accompanies an existing Roman wordmark, fit its rende
   section pill, signs. Text sized for easy reading at 1080p (EN 50 px, JP 30 px, overlaps 34 px).
 - Telop stack on every dialogue line: white fill, speaker-coloured edge, deep outer rim, soft
   shadow. Speaker colours = the colours of the nameplates in the art, and a third colour for unison.
-- Font: Rounded M+ 1c Bold (supply a licensed copy in the episode's `fonts/`), chosen for the art's rounded nameplates and
+- Font: Rounded M+ 1c Bold (put it in the episode's `fonts/`), chosen for the art's rounded nameplates and
   because it has every sign the text needs, such as ’ and …. A font without one of them
   shows an oversized fallback glyph.
 - Japanese karaoke (`\kf`) from real word timings: white until sung, pale speaker tint after.

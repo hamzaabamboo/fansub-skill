@@ -26,8 +26,6 @@ The base `build.py`/`gate.py`/`render.py` route and `sehasu_dialogue/build_ass.p
 reads a `graphics.ass`. `examples/episode.example.json` is a skeleton with placeholders. `scripts/demo_episode.py`
 writes a complete made-up episode to try the route on. Setup and `FANSUB_WORKSPACE`: the repository `README.md`.
 
-Only subtitle and publish what you have the rights to. `fetch.py` reads public pages as an anonymous visitor.
-
 ## Ground rules
 - **A complaint is about exactly what it names or shows.** Crop that spot from the source and the render before you
   decide what is wrong.

@@ -1,15 +1,12 @@
 ---
 name: kirinuki
-description: Cut your own recordings (streams, radio shows, podcasts, talks) into tight 切り抜き-style clips with burned-in subtitles, context notes and speaker colours. Makes single-episode highlight reels, themed montages, and weekly or monthly catch-up digests with header cards and a browser viewer. Use when asked to clip, 切り抜き, montage, highlight reel, "best bits", weekly or monthly digest, or "what happened this week" as video, from a local video or audio file and its transcript. For a full subtitled episode use fansub.
+description: Cut recordings (streams, radio shows, podcasts, talks) into tight 切り抜き-style clips with burned-in subtitles, context notes and speaker colours. Makes single-episode highlight reels, themed montages, and weekly or monthly catch-up digests with header cards and a browser viewer. Use when asked to clip, 切り抜き, montage, highlight reel, "best bits", weekly or monthly digest, or "what happened this week" as video, from a local video or audio file and its transcript. For a full subtitled episode use fansub.
 ---
 
 # Kirinuki: clip montages and digests
 
 Every second on screen should be a moment worth watching: no dead air, no generic "funny scene" labels, no
 canned intro or outro. Picking the moments is the job. The renderer is mechanical.
-
-Only clip recordings you made yourself or have the rights holder's permission to use. The scripts never log in
-anywhere, and never get around a paywall or copy protection.
 
 Run everything as `<skill_dir>/scripts/run.sh <script.py> ...`. `run.sh <script.py> --help` prints what a script
 reads and writes. Needs `uv`, `ffmpeg`, `ffprobe`, a Japanese font, and `yt-dlp` only for episodes given by `url`.
@@ -25,7 +22,7 @@ reads and writes. Needs `uv`, `ffmpeg`, `ffprobe`, a Japanese font, and `yt-dlp`
 ]}
 ```
 
-- `media` is a video or audio file you have. `url` instead is a public page yt-dlp can read as an anonymous visitor.
+- `media` is a video or audio file you have. `url` instead is any address yt-dlp can read. Your own yt-dlp settings apply.
 - `background` (optional) is the picture shown behind audio-only media.
 - `transcripts` need times: `.srt`, `.vtt`, YouTube `.json3`, or JSON with `start`, `end`, `text` (Whisper
   `segments`). A plain `.txt` may stand next to them as a second reading. No transcript yet: make one with the
@@ -57,7 +54,7 @@ every episode. So for each episode:
 
 What earns a clip: real reactions, teasing and comebacks, personal stories, slips, a running joke that pays off, and
 new information that matters, in one line. What never does: greetings and sign-offs, title calls, read-out
-announcements, songs (rights), and a setup with no payoff. In a quiet week ship fewer clips. Never fill a quota.
+announcements, songs, and a setup with no payoff. In a quiet week ship fewer clips. Never fill a quota.
 
 For a reel on one theme, leave out routine news unless the scene itself has a reaction or a payoff.
 
